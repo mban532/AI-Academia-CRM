@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Leads</title>
+    <style>
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+        th,td{
+            border:1px solid black;
+            padding:10px;
+            text-align:center;
+        }
+        th{
+            background:#00ffe1;
+            color:white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Institution Leads</h2>
+<form method="GET" action="/leads" class="mb-3">
+
+<div class="input-group">
+
+<input
+type="text"
+name="search"
+class="form-control"
+placeholder="Search College">
+
+<button class="btn btn-primary">
+
+Search
+
+</button>
+
+</div>
+
+</form>
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>College</th>
+    <th>Location</th>
+    <th>Contact</th>
+    <th>Email</th>
+    <th>Status</th>
+    <th>Priority</th>
+    <th>Delete</th>
+</tr>
+
+{% for lead in leads %}
+
+<tr>
+
+<td>{{lead.id}}</td>
+
+<td>{{lead.college_name}}</td>
+
+<td>{{lead.location}}</td>
+
+<td>{{lead.contact_person}}</td>
+
+<td>{{lead.email}}</td>
+
+<td>{{lead.lead_status}}</td>
+<td>{{lead.priority}}</td>
+<td>
+    <a href="/delete/{{ lead.id }}" class="btn btn-danger btn-sm">
+        Delete
+    </a>
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Add New Lead</a>
+
+</body>
+</html>
